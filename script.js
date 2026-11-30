@@ -32,48 +32,68 @@ const contactForm = document.querySelector('.contact-form');
 if (contactForm) {
   const sendButton = contactForm.querySelector('button[type="submit"]');
   const status = document.getElementById('contact-status');
+  const emailDraft = document.getElementById('contact-email-draft');
   const confirmation = document.getElementById('contact-confirmation');
-  const endpoint = new URL(contactForm.action);
-  endpoint.pathname = '/ajax' + endpoint.pathname;
+  const emailAddress = document.getElementById('contact-address');
+
+  function showEmailDraft() {
+    const fields = new FormData(contactForm);
+    const subject = encodeURIComponent(fields.get('subject'));
+    const body = encodeURIComponent(`${fields.get('message')}\r\n\r\n${fields.get('name')}\r\n${fields.get('email')}`);
+    emailDraft.href = `${emailAddress.href}?subject=${subject}&body=${body}`;
+    emailDraft.hidden = false;
+  }
+
+  contactForm.addEventListener('input', () => {
+    if (!emailDraft.hidden) showEmailDraft();
+  });
 
   confirmation.addEventListener('close', () => sendButton.focus());
 
   contactForm.addEventListener('submit', async event => {
     event.preventDefault();
     if (sendButton.disabled) return;
+    emailDraft.hidden = true;
 
     if (window.location.protocol === 'file:') {
-      status.textContent = 'Open the published website to send this form, or email José using the link below.';
+      status.textContent = 'Open the site through a local web server or the published URL to submit the form.';
+      showEmailDraft();
       return;
     }
 
-    const data = new URLSearchParams(new FormData(contactForm));
+    const data = new FormData(contactForm);
+    if (!data.get('access_key').trim()) {
+      status.textContent = 'Online submissions are awaiting setup. You can email José using the link below.';
+      showEmailDraft();
+      return;
+    }
+
+    const submittedFields = new URLSearchParams(data).toString();
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30000);
     sendButton.disabled = true;
     status.textContent = 'Sending your message…';
 
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(contactForm.action, {
         method: 'POST',
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(data)),
+        headers: { Accept: 'application/json' },
+        body: data,
         signal: controller.signal
       });
-      if (!response.ok) throw new Error('Form submission failed');
       const result = await response.json();
-      if (result.success !== true && result.success !== 'true') {
-        status.textContent = /activat|confirm your (?:email|form)/i.test(result.message ?? '')
-          ? 'This form is awaiting email activation. Please email José using the link below.'
-          : 'The contact service couldn’t accept your message. Please email José using the link below.';
+      if (!response.ok || result.success !== true) {
+        showEmailDraft();
+        status.textContent = 'The contact service couldn’t accept your message. Please email José using the link below.';
         return;
       }
-      if (new URLSearchParams(new FormData(contactForm)).toString() === data.toString()) {
+      if (new URLSearchParams(new FormData(contactForm)).toString() === submittedFields) {
         contactForm.reset();
       }
       status.textContent = '';
       confirmation.showModal();
     } catch {
+      showEmailDraft();
       status.textContent = controller.signal.aborted
         ? 'The contact service took too long to respond. Delivery is unconfirmed. You can email José using the link below.'
         : 'We couldn’t reach the contact service or confirm delivery. You can email José using the link below.';

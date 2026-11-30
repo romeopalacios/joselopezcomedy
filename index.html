@@ -70,8 +70,9 @@
     <section class="simple-section contact" id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Contact</h2>
       <p class="section-note">For inquiries and booking</p>
-      <form class="contact-form" action="https://formsubmit.co/joselopezfunnyy@gmail.com" method="post">
-        <input type="hidden" name="_subject" value="New message from the José Lopez website">
+      <form class="contact-form" action="https://api.web3forms.com/submit" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="access_key" value="db65bed7-8256-4d23-9540-ab528837341c">
+        <input type="hidden" name="subject" value="New message from the José Lopez website">
         <div class="contact-fields">
           <label for="contact-name">Name
             <input id="contact-name" name="name" type="text" autocomplete="name" required>
@@ -85,8 +86,9 @@
         </label>
         <button class="button" type="submit">Send message</button>
         <p id="contact-status" role="status"></p>
+        <a id="contact-email-draft" hidden>Open message in your email app</a>
       </form>
-      <p class="section-note">You can also email <a href="mailto:joselopezfunnyy@gmail.com">joselopezfunnyy@gmail.com</a>.</p>
+      <p class="section-note">You can also email <a id="contact-address" href="mailto:joselopezfunnyy@gmail.com">joselopezfunnyy@gmail.com</a>.</p>
     </section>
   </main>
 
