@@ -27,6 +27,53 @@ mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   toggle.setAttribute('aria-label', 'Open menu');
 }));
 document.getElementById('year').textContent = new Date().getFullYear();
+
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) {
+  const sendButton = contactForm.querySelector('button[type="submit"]');
+  const status = document.getElementById('contact-status');
+  const confirmation = document.getElementById('contact-confirmation');
+  const endpoint = new URL(contactForm.action);
+  endpoint.pathname = '/ajax' + endpoint.pathname;
+
+  confirmation.addEventListener('close', () => sendButton.focus());
+
+  contactForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (sendButton.disabled) return;
+
+    const data = new URLSearchParams(new FormData(contactForm));
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    sendButton.disabled = true;
+    status.textContent = 'Sending your message…';
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error('Form submission failed');
+      const result = await response.json();
+      if (result.success !== true && result.success !== 'true') {
+        throw new Error('Form submission was declined');
+      }
+      if (new URLSearchParams(new FormData(contactForm)).toString() === data.toString()) {
+        contactForm.reset();
+      }
+      status.textContent = '';
+      confirmation.showModal();
+    } catch {
+      status.textContent = 'We couldn’t confirm that your message was sent. Please email José directly using the link below.';
+    } finally {
+      clearTimeout(timeout);
+      sendButton.disabled = false;
+    }
+  });
+}
+
 if (shows.length) {
   const emptyState = document.querySelector('.live-card');
   if (emptyState) emptyState.hidden = true;

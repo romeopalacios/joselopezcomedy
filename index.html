@@ -84,9 +84,18 @@
           <textarea id="contact-message" name="message" rows="5" required></textarea>
         </label>
         <button class="button" type="submit">Send message</button>
+        <p id="contact-status" role="status"></p>
       </form>
+      <p class="section-note">You can also email <a href="mailto:joselopezfunnyy@gmail.com">joselopezfunnyy@gmail.com</a>.</p>
     </section>
   </main>
+
+  <dialog class="contact-confirmation" id="contact-confirmation" aria-labelledby="contact-confirmation-title">
+    <h2 id="contact-confirmation-title">Thank you for sending!</h2>
+    <form method="dialog">
+      <button class="button" type="submit" autofocus>Close</button>
+    </form>
+  </dialog>
 
   <footer class="footer">
     <span>© <span id="year"></span> JOSÉ LOPEZ</span>

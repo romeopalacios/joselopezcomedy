@@ -68,3 +68,32 @@
   outline: 2px solid #d0a8ff;
   outline-offset: 3px;
 }
+
+.contact-confirmation {
+  width: min(calc(100% - 2rem), 28rem);
+  padding: 2rem;
+  border: 1px solid #a58abb;
+  background: var(--charcoal);
+  color: #fff;
+  text-align: center;
+}
+
+.contact-confirmation::backdrop {
+  background: #090909bf;
+}
+
+.contact-confirmation h2 {
+  margin: 0 0 1.5rem;
+  font: 600 2rem/1.2 "Oswald", sans-serif;
+}
+
+.contact-confirmation .button {
+  border: 0;
+  background: #e5d1ff;
+  cursor: pointer;
+}
+
+.contact-confirmation .button:focus-visible {
+  outline: 2px solid #d0a8ff;
+  outline-offset: 3px;
+}
