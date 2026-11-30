@@ -42,23 +42,31 @@ if (contactForm) {
     event.preventDefault();
     if (sendButton.disabled) return;
 
+    if (window.location.protocol === 'file:') {
+      status.textContent = 'Open the published website to send this form, or email José using the link below.';
+      return;
+    }
+
     const data = new URLSearchParams(new FormData(contactForm));
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
+    const timeout = setTimeout(() => controller.abort(), 30000);
     sendButton.disabled = true;
     status.textContent = 'Sending your message…';
 
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data,
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(data)),
         signal: controller.signal
       });
       if (!response.ok) throw new Error('Form submission failed');
       const result = await response.json();
       if (result.success !== true && result.success !== 'true') {
-        throw new Error('Form submission was declined');
+        status.textContent = /activat|confirm your (?:email|form)/i.test(result.message ?? '')
+          ? 'This form is awaiting email activation. Please email José using the link below.'
+          : 'The contact service couldn’t accept your message. Please email José using the link below.';
+        return;
       }
       if (new URLSearchParams(new FormData(contactForm)).toString() === data.toString()) {
         contactForm.reset();
@@ -66,7 +74,9 @@ if (contactForm) {
       status.textContent = '';
       confirmation.showModal();
     } catch {
-      status.textContent = 'We couldn’t confirm that your message was sent. Please email José directly using the link below.';
+      status.textContent = controller.signal.aborted
+        ? 'The contact service took too long to respond. Delivery is unconfirmed. You can email José using the link below.'
+        : 'We couldn’t reach the contact service or confirm delivery. You can email José using the link below.';
     } finally {
       clearTimeout(timeout);
       sendButton.disabled = false;
