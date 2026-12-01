@@ -1,4 +1,4 @@
-# José Lopez — Comedy Website
+# José López — Comedy Website
 
 A responsive, static HTML/CSS/JavaScript website, ready for GitHub Pages. No build step, backend, framework, or paid service required.
 
