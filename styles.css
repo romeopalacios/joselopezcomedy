@@ -16,6 +16,11 @@
   padding-top: 0.25em;
 }
 
+/* Keep the accent in LÓPEZ clear of the line above. */
+.hero h1 {
+  line-height: 1.05;
+}
+
 .contact {
   min-height: auto;
   background: linear-gradient(135deg, #090909, #26113c 50%, #0a0611);
