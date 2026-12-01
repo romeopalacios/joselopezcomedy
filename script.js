@@ -34,13 +34,13 @@ if (contactForm) {
   const status = document.getElementById('contact-status');
   const emailDraft = document.getElementById('contact-email-draft');
   const confirmation = document.getElementById('contact-confirmation');
-  const emailAddress = document.getElementById('contact-address');
+  const emailAddress = emailDraft.href;
 
   function showEmailDraft() {
     const fields = new FormData(contactForm);
     const subject = encodeURIComponent(fields.get('subject'));
     const body = encodeURIComponent(`${fields.get('message')}\r\n\r\n${fields.get('name')}\r\n${fields.get('email')}`);
-    emailDraft.href = `${emailAddress.href}?subject=${subject}&body=${body}`;
+    emailDraft.href = `${emailAddress}?subject=${subject}&body=${body}`;
     emailDraft.hidden = false;
   }
 
