@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Show Admin | José López</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="show-admin">
+    <a href="index.html">← Back to José López</a>
+    <h1>Show admin</h1>
+    <p id="admin-status" role="status">Connecting…</p>
+    <form id="login" hidden>
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="button" type="submit">Sign in</button>
+      <button class="button" id="request-reset" type="button">Send password reset email</button>
+    </form>
+    <form id="reset-password" hidden>
+      <label>New password <input name="password" type="password" autocomplete="new-password" required></label>
+      <button class="button" type="submit">Save new password</button>
+    </form>
+    <section id="manager" hidden aria-labelledby="add-show-heading">
+      <button class="button" id="sign-out" type="button">Sign out</button>
+      <h2 id="add-show-heading">Add a show</h2>
+      <form id="add-show">
+        <label>Date <input name="show_date" type="date" required></label>
+        <label>City <input name="city" maxlength="120" required></label>
+        <label>Venue <input name="venue" maxlength="160" required></label>
+        <label>Ticket link <input name="tickets" type="url" maxlength="2048" placeholder="https://" required></label>
+        <button class="button" type="submit">Add show</button>
+      </form>
+      <h2>Saved shows</h2>
+      <ul id="saved-shows" class="show-list"></ul>
+    </section>
+    <noscript>Enable JavaScript to manage shows.</noscript>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
