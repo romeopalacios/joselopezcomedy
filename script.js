@@ -2,8 +2,10 @@ const header = document.getElementById('site-header');
 const toggle = document.getElementById('menu-toggle');
 const mobileNav = document.getElementById('mobile-nav');
 const hero = document.getElementById('home');
+const heroMotion = window.matchMedia('(width > 720px) and (prefers-reduced-motion: no-preference)');
 
 function updateHeroReveal() {
+  if (!heroMotion.matches) return;
   const { top, height } = hero.getBoundingClientRect();
   const offset = Math.max(0, Math.min(height, -top));
   hero.style.setProperty('--hero-photo-offset', `${offset}px`);
@@ -13,6 +15,7 @@ if (hero) {
   updateHeroReveal();
   window.addEventListener('resize', updateHeroReveal);
   window.addEventListener('pageshow', updateHeroReveal);
+  heroMotion.addEventListener('change', updateHeroReveal);
 }
 
 let lastScroll = window.scrollY;

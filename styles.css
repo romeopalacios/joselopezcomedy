@@ -125,7 +125,7 @@
   mask-image: linear-gradient(to right, transparent, #000 28%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (width > 720px) and (prefers-reduced-motion: no-preference) {
   .hero::before,
   .hero::after {
     transform: translateY(var(--hero-photo-offset, 0px));
@@ -146,9 +146,10 @@
 
 @media (max-width: 720px) {
   .hero::before {
-    width: 100%;
+    left: 12px;
+    width: auto;
     min-width: 0;
-    mask-image: none;
+    mask-image: linear-gradient(to right, transparent, #000 20px);
   }
 
   .hero::after {
